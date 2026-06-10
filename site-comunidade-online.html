@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultura no Bairro — Agenda Cultural</title>
+<meta name="description" content="Agenda cultural do bairro: eventos, festas, oficinas e atividades comunitárias em um só lugar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  
+  :root{
+    --azul-noite:#16306e;     
+    --amarelo-festa:#ffc933;  
+    --rosa-lambe:#ff4d7d;     
+    --verde-praca:#27b07c;    
+    --papel:#fdf8ef;          
+    --tinta:#1b1b1f;          
+    --display:'Anton', sans-serif;
+    --texto:'Archivo', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--texto);background:var(--papel);color:var(--tinta);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  
+  .carro-de-som{
+    background:var(--tinta);color:var(--amarelo-festa);
+    overflow:hidden;white-space:nowrap;border-bottom:4px solid var(--amarelo-festa);
+  }
+  .carro-de-som .faixa{
+    display:inline-block;padding:.45rem 0;
+    font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;
+    animation:rolar 28s linear infinite;
+  }
+  .carro-de-som span{margin:0 2.2rem}
+  @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .carro-de-som .faixa{animation:none;padding-left:1rem}
+  }
+
+  
+  header.topo{
+    background:var(--azul-noite);color:#fff;
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 0 rgba(0,0,0,.25);
+  }
+  .topo-inner{
+    max-width:1100px;margin:0 auto;padding:.8rem 1.2rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  }
+  .logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+  .logo em{font-style:normal;color:var(--amarelo-festa)}
+  nav a{
+    text-decoration:none;font-weight:600;font-size:.95rem;margin-left:1.2rem;
+    border-bottom:3px solid transparent;padding-bottom:2px;
+  }
+  nav a:hover,nav a:focus-visible{border-color:var(--amarelo-festa)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--rosa-lambe);outline-offset:2px}
+
+  
+  .hero{
+    background:var(--azul-noite);color:#fff;text-align:center;
+    padding:3.5rem 1.2rem 4.5rem;position:relative;overflow:hidden;
+  }
+  .bandeirinhas{
+    display:flex;justify-content:center;gap:6px;margin-bottom:2.2rem;
+  }
+  .bandeirinhas i{
+    width:26px;height:34px;display:block;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+  }
+  .bandeirinhas i:nth-child(4n+1){background:var(--amarelo-festa)}
+  .bandeirinhas i:nth-child(4n+2){background:var(--rosa-lambe)}
+  .bandeirinhas i:nth-child(4n+3){background:var(--verde-praca)}
+  .bandeirinhas i:nth-child(4n+4){background:#fff}
+  .hero h1{
+    font-family:var(--display);text-transform:uppercase;
+    font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;letter-spacing:.02em;
+    max-width:850px;margin:0 auto;
+  }
+  .hero h1 .marca{color:var(--amarelo-festa)}
+  .hero p.sub{
+    max-width:620px;margin:1.4rem auto 2.2rem;font-size:1.1rem;color:#dfe6f7;
+  }
+  .botoes{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:800;text-transform:uppercase;
+    letter-spacing:.04em;padding:.85rem 1.6rem;border:3px solid var(--tinta);
+    box-shadow:4px 4px 0 var(--tinta);transition:transform .12s,box-shadow .12s;
+    font-size:.95rem;cursor:pointer;font-family:var(--texto);
+  }
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta)}
+  .btn-amarelo{background:var(--amarelo-festa);color:var(--tinta)}
+  .btn-rosa{background:var(--rosa-lambe);color:#fff}
+
+  
+  section{padding:3.5rem 1.2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .titulo-secao{
+    font-family:var(--display);text-transform:uppercase;font-size:clamp(1.7rem,4vw,2.5rem);
+    letter-spacing:.02em;margin-bottom:.4rem;
+  }
+  .titulo-secao::after{
+    content:"";display:block;width:70px;height:8px;background:var(--rosa-lambe);margin-top:.5rem;
+  }
+  .descricao-secao{max-width:640px;color:#444;margin-bottom:2rem}
+
+  /* ---- Filtros da agenda ---- */
+  .filtros{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.8rem}
+  .filtro{
+    border:2px solid var(--tinta);background:#fff;font-weight:700;
+    padding:.45rem 1rem;cursor:pointer;font-family:var(--texto);font-size:.88rem;
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+  .filtro[aria-pressed="true"]{background:var(--tinta);color:var(--amarelo-festa)}
+
+  /* ---- Cards de evento (estilo lambe-lambe) ---- */
+  .grade-eventos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}
+  .evento{
+    background:#fff;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);
+    display:flex;flex-direction:column;
+  }
+  .evento-data{
+    display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;
+    border-bottom:3px solid var(--tinta);
+  }
+  .evento-dia{
+    font-family:var(--display);font-size:2rem;line-height:1;min-width:54px;text-align:center;
+    background:var(--amarelo-festa);border:2px solid var(--tinta);padding:.3rem .4rem;
+  }
+  .evento-dia small{display:block;font-family:var(--texto);font-weight:800;font-size:.65rem;text-transform:uppercase}
+  .evento-cat{
+    font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+    padding:.25rem .6rem;color:#fff;
+  }
+  .cat-musica{background:var(--rosa-lambe)}
+  .cat-oficina{background:var(--verde-praca)}
+  .cat-festa{background:var(--azul-noite)}
+  .cat-esporte{background:#e07b00}
+  .cat-comunidade{background:#7a4fc9}
+  .evento-corpo{padding:1rem 1.1rem 1.2rem;flex:1;display:flex;flex-direction:column}
+  .evento-corpo h3{font-size:1.15rem;font-weight:800;line-height:1.3;margin-bottom:.4rem}
+  .evento-corpo p{font-size:.92rem;color:#444;flex:1}
+  .evento-info{margin-top:.9rem;font-size:.85rem;font-weight:600;color:#222}
+  .evento-info span{display:block;margin-top:.15rem}
+  .sem-eventos{padding:2rem;border:3px dashed #bbb;text-align:center;color:#666;font-weight:600;display:none}
+
+  
+  .secao-espacos{background:var(--azul-noite);color:#fff}
+  .secao-espacos .titulo-secao::after{background:var(--amarelo-festa)}
+  .secao-espacos .descricao-secao{color:#cdd7f0}
+  .grade-espacos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+  .espaco{
+    border:3px solid #fff;padding:1.2rem;background:rgba(255,255,255,.04);
+  }
+  .espaco h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:1.15rem;margin-bottom:.4rem;color:var(--amarelo-festa)}
+  .espaco p{font-size:.92rem;color:#dfe6f7}
+
+ 
+  .divulgue{background:var(--amarelo-festa)}
+  .divulgue .caixa{
+    max-width:760px;margin:0 auto;background:#fff;border:3px solid var(--tinta);
+    box-shadow:8px 8px 0 var(--tinta);padding:2.2rem;text-align:center;
+  }
+  .divulgue h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.3rem)}
+  .divulgue p{margin:.9rem auto 1.6rem;max-width:520px;color:#444}
+
+ 
+  .sobre .container{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+  .sobre-card{
+    border:3px solid var(--tinta);background:#fff;box-shadow:6px 6px 0 var(--tinta);padding:1.6rem;
+  }
+  .sobre-card h3{font-weight:800;text-transform:uppercase;font-size:.9rem;letter-spacing:.05em;color:var(--rosa-lambe);margin-bottom:.5rem}
+  .sobre-card + .sobre-card{margin-top:1.2rem}
+  @media (max-width:760px){.sobre .container{grid-template-columns:1fr}}
+
+  
+  footer{background:var(--tinta);color:#d7d7d7;padding:2.5rem 1.2rem;text-align:center;font-size:.9rem}
+  footer strong{color:var(--amarelo-festa)}
+  footer .creditos{margin-top:.8rem;font-size:.8rem;color:#999}
+</style>
+</head>
+<body>
+
+
+<div class="carro-de-som" aria-label="Avisos do bairro">
+  <div class="faixa">
+    <span>📢 Atenção, moradores!</span>
+    <span>O carro de som agora é digital</span>
+    <span>🎉 Confira a agenda cultural do bairro</span>
+    <span>📅 Eventos atualizados toda semana</span>
+    <span>📢 Atenção, moradores!</span>
+    <span>O carro de som agora é digital</span>
+    <span>🎉 Confira a agenda cultural do bairro</span>
+    <span>📅 Eventos atualizados toda semana</span>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="topo-inner">
+   
+    <a class="logo" href="#">Cultura no <em>Bairro Andre Carloni</em></a>
+    <nav aria-label="Navegação principal">
+      <a href="#agenda">Agenda</a>
+      <a href="#espacos">Espaços</a>
+      <a href="#divulgue">Divulgue</a>
+      <a href="#sobre">O Projeto</a>
+    </nav>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="bandeirinhas" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <h1>Tudo o que acontece no bairro, <span class="marca">num só lugar</span></h1>
+  <p class="sub">
+    Festas, oficinas, música, esporte e ações comunitárias.
+    A agenda cultural do nosso bairro agora está na palma da sua mão.
+  </p>
+  <div class="botoes">
+    <a class="btn btn-amarelo" href="#agenda">Ver a agenda</a>
+    <a class="btn btn-rosa" href="#divulgue">Divulgar um evento</a>
+  </div>
+</section>
+
+
+<section id="agenda">
+  <div class="container">
+    <h2 class="titulo-secao">Agenda de eventos</h2>
+    <p class="descricao-secao">
+      Os próximos eventos do bairro. Use os filtros para encontrar o que mais combina com você.
+    </p>
+
+    <div class="filtros" role="group" aria-label="Filtrar eventos por categoria">
+      <button class="filtro" aria-pressed="true" data-cat="todos">Todos</button>
+      <button class="filtro" aria-pressed="false" data-cat="musica">Música</button>
+      <button class="filtro" aria-pressed="false" data-cat="oficina">Oficinas</button>
+      <button class="filtro" aria-pressed="false" data-cat="festa">Festas</button>
+      <button class="filtro" aria-pressed="false" data-cat="esporte">Esporte</button>
+      <button class="filtro" aria-pressed="false" data-cat="comunidade">Comunidade</button>
+    </div>
+
+    <div class="grade-eventos" id="grade-eventos"></div>
+    <div class="sem-eventos" id="sem-eventos">Nenhum evento nessa categoria por enquanto. Volte em breve!</div>
+  </div>
+</section>
+
+
+<section class="secao-espacos" id="espacos">
+  <div class="container">
+    <h2 class="titulo-secao">Espaços culturais do bairro</h2>
+    <p class="descricao-secao">
+      Conheça os lugares onde a cultura acontece por aqui.
+      <!-- ➜ Troque pelos espaços reais do seu bairro -->
+    </p>
+    <div class="grade-espacos">
+      <div class="espaco">
+        <h3>Praça da Paz</h3>
+        <p>Palco das festas juninas, Food Trucks e apresentações ao ar livre.</p>
+      </div>
+      <div class="espaco">
+        <h3>Ginásio Poliesportivo</h3>
+        <p>Campeonatos de futebol, aulas de dança e eventos esportivos do bairro.</p>
+      </div>
+      <div class="espaco">
+        <h3>Associação de Moradores</h3>
+        <p>Reuniões da comunidade, oficinas, cursos e ações sociais.</p>
+      </div>
+      <div class="espaco">
+        <h3>Paróquia Santo André</h3>
+        <p>Quermesses, bazares beneficentes e encontros comunitários.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ DIVULGUE ════════════════════════ -->
+<section class="divulgue" id="divulgue">
+  <div class="caixa">
+    <h2>Vai fazer um evento no bairro?</h2>
+    <p>
+      Mande as informações pra gente — nome do evento, data, horário e local —
+      e divulgamos aqui no site gratuitamente.
+    </p>
+    <!-- ➜ Troque o número abaixo pelo WhatsApp do grupo responsável (formato: 55 + DDD + número) -->
+    <a class="btn btn-rosa" href="https://wa.me/5527999016382?text=Ol%C3%A1!%20Quero%20divulgar%20um%20evento%20no%20site%20Cultura%20no%20Bairro." target="_blank" rel="noopener">
+      Enviar pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div>
+      <h2 class="titulo-secao">O projeto</h2>
+      <p class="descricao-secao" style="margin-top:1rem">
+        Este site nasceu de um problema real: as atividades culturais do nosso bairro
+        eram divulgadas apenas por carro de som, alcançando poucas pessoas e por pouco tempo.
+        Criamos este espaço digital para que todo morador saiba, a qualquer hora,
+        o que está acontecendo na comunidade.
+      </p>
+    </div>
+    <div>
+      <div class="sobre-card">
+        <h3>Quem faz</h3>
+        <p>
+          Estudantes do curso de Análise e Desenvolvimento de Sistemas — Multivix,
+          como projeto da disciplina Prática de Extensão Interdisciplinar (PEI I),
+          na temática <strong>Comunicação e Cultura</strong>.
+          <!-- ➜ Adicionem os nomes dos integrantes do grupo aqui -->
+        </p>
+      </div>
+      <div class="sobre-card">
+        <h3>Em parceria com</h3>
+        <p>
+          Associação de Moradores do bairro Andre Carloni.
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Cultura no Bairro Andre Carloni</strong> — agenda cultural comunitária</p>
+  <p class="creditos">
+    Projeto de Extensão Interdisciplinar (PEI I) · Análise e Desenvolvimento de Sistemas · Multivix · 2026
+  </p>
+</footer>
+
+<script>
+
+const EVENTOS = [
+  {
+    dia: "20", mes: "JUN",
+    titulo: "Festa Junina da Comunidade",
+    descricao: "Quadrilha, comidas típicas, brincadeiras e forró ao vivo para toda a família.",
+    categoria: "festa",
+    local: "Praça Central",
+    horario: "18h às 23h"
+  },
+  {
+    dia: "27", mes: "JUN",
+    titulo: "Oficina de Informática Básica",
+    descricao: "Aula gratuita para iniciantes: celular, internet e serviços digitais do dia a dia.",
+    categoria: "oficina",
+    local: "Associação de Moradores",
+    horario: "14h às 16h"
+  },
+  {
+    dia: "04", mes: "JUL",
+    titulo: "Sarau na Praça",
+    descricao: "Música, poesia e microfone aberto para os artistas do bairro mostrarem seu talento.",
+    categoria: "musica",
+    local: "Praça Central",
+    horario: "19h"
+  },
+  {
+    dia: "12", mes: "JUL",
+    titulo: "Campeonato de Futebol Society",
+    descricao: "Torneio entre as ruas do bairro. Inscreva seu time na quadra até dia 08/07.",
+    categoria: "esporte",
+    local: "Quadra Comunitária",
+    horario: "08h às 17h"
+  },
+  {
+    dia: "19", mes: "JUL",
+    titulo: "Feira de Artesanato e Comidas",
+    descricao: "Produtos feitos pelos moradores: artesanato, doces, salgados e plantas.",
+    categoria: "comunidade",
+    local: "Praça Central",
+    horario: "09h às 14h"
+  },
+  {
+    dia: "26", mes: "JUL",
+    titulo: "Mutirão de Limpeza e Plantio",
+    descricao: "Vamos juntos cuidar da praça: limpeza, pintura do parquinho e plantio de mudas.",
+    categoria: "comunidade",
+    local: "Praça Central",
+    horario: "08h"
+  }
+];
+
+
+const NOMES_CAT = {musica:"Música", oficina:"Oficina", festa:"Festa", esporte:"Esporte", comunidade:"Comunidade"};
+const grade = document.getElementById("grade-eventos");
+const vazio = document.getElementById("sem-eventos");
+
+function render(catAtiva){
+  grade.innerHTML = "";
+  const lista = EVENTOS.filter(e => catAtiva === "todos" || e.categoria === catAtiva);
+  vazio.style.display = lista.length ? "none" : "block";
+  lista.forEach(e => {
+    const card = document.createElement("article");
+    card.className = "evento";
+    card.innerHTML = `
+      <div class="evento-data">
+        <div class="evento-dia">${e.dia}<small>${e.mes}</small></div>
+        <span class="evento-cat cat-${e.categoria}">${NOMES_CAT[e.categoria] || e.categoria}</span>
+      </div>
+      <div class="evento-corpo">
+        <h3>${e.titulo}</h3>
+        <p>${e.descricao}</p>
+        <div class="evento-info">
+          <span>📍 ${e.local}</span>
+          <span>🕒 ${e.horario}</span>
+        </div>
+      </div>`;
+    grade.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".filtro").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filtro").forEach(b => b.setAttribute("aria-pressed","false"));
+    btn.setAttribute("aria-pressed","true");
+    render(btn.dataset.cat);
+  });
+});
+
+render("todos");
+</script>
+</body>
+</html>
